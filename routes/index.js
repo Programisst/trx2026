@@ -5,7 +5,7 @@ var User = require('../models/user').User;
 /* GET home page. */
 router.get('/', function(req, res, next) {
   req.session.greeting = "Hi from TRX!!!";
-  res.render('index', { title: 'Express', counter: req.session.counter });
+  res.render('index', { title: 'RAM TRX', counter: req.session.counter });
 });
 
 /* GET login/registration page. */

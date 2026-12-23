@@ -1,12 +1,27 @@
 <% layout('./layout/page.ejs') %>
 
-<% if (user) { %>
-  <h1>Привет, <%= user.username %></h1>
-<% } else { %>
-  <h1>Привет, незалогиненный пользователь</h1>
-  <p>Войдите, чтобы увидеть страницы всех версий RAM TRX.</p>
-<% } %>
+<div class="text-center py-4">
+  <h1 class="display-5 fw-bold">RAM 1500 TRX</h1>
+  <% if (user) { %>
+    <p class="lead">Привет, <%= user.username %>!</p>
+  <% } else { %>
+    <p class="lead">Привет, незалогиненный пользователь</p>
+    <p>Пожалуйста, <a href="/logreg">войдите</a>, чтобы увидеть все страницы сайта.</p>
+  <% } %>
+  <p class="text-secondary">Счетчик посещений: <%= counter %></p>
+</div>
 
-<h1><%= title %></h1>
-<p>Welcome to <%= title %></p>
-<p>Счетчик: <%= counter %></p>
+<h2 class="text-center mb-4">Версии RAM TRX</h2>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  <% nav.forEach(function(item) { %>
+    <div class="col">
+      <div class="card trx-card h-100">
+        <img src="/images/<%= item.nick %>.jpg" class="card-img-top" alt="<%= item.title %>">
+        <div class="card-body text-center">
+          <h5 class="card-title"><%= item.title %></h5>
+          <a href="/trx/<%= item.nick %>" class="btn btn-primary mt-2">Подробнее</a>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>
